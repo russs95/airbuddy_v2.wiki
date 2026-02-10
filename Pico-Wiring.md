@@ -52,8 +52,7 @@ Here's how we are using the pins thus far with female/female jumper cables.  We 
 | 🟦 | RX | i.e. GPS RXO |
 | 🟧 | TX | i.e GPS TXO   |
 | 🟪 | Purple | Button |
-
-| ⚪ | — | Unused / Available GPIO |
+| ⬜ | — | Unused / Available GPIO |
 
 ---
 
