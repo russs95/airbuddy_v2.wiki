@@ -1,158 +1,38 @@
-# src/ui/waiting.py  (MicroPython / Pico-safe)
-#
-# Waiting / idle screen renderer:
-#   - airBuddy logo (bitmap module)
-#   - tagline text (MED font)
-#   - optional animated dots ("." ".." "..." then blank), 1 step per second
-
-import time
-from src.ui import logo_airbuddy
+## Raspberry Pi Pico W — AirBuddy 2.1 Wiring
 
 
-class WaitingScreen:
-    def __init__(self, flip_x=False, flip_y=True, gap=6):
-        # These flips match what worked for your logo in Booter + OLED
-        self.flip_x = flip_x
-        self.flip_y = flip_y
-        self.gap = gap
+https://circuitdigest.com/sites/default/files/inlineimages/u3/Raspberry-Pi-Pico-Pin-Diagram.png
 
-        # animation state
-        self._start_ms = None
+**Orientation:** USB UP  
+**Right column order:** Top → bottom corresponds to physical pins **40 → 21**
 
-    # ----------------------------
-    # PUBLIC API (uniform screen interface)
-    # ----------------------------
-    def show(self, oled, line="Know your air...", animate=False, period_ms=1000):
-        """
-        Public entry point used by main.py and other callers.
-        """
-        self.render(oled, line=line, animate=animate, period_ms=period_ms)
+| Left Side (Pins 1–20)                                      | Right Side (Pins 40–21)                                      |
+|------------------------------------------------------------|--------------------------------------------------------------|
+| 🟩 **1** GP0 → OLED (SDA), ENS160 (SDA), RTC (SDA)           | ⬜ **40** VBUS                                                |
+| 🟨 **2** GP1 → OLED (SCL), ENS160 (SCL), RTC (SCL)           | ⬜ **39** 5V IN from BATTERY                                  |
+| ⬜ **3** GND                                                 | ⬛ **38** GND from BATTERY                                    |
+| ⬜ **4** GP2                                                 | ⬜ **37** 3V3_EN                                              |
+| ⬜ **5** GP3                                                 | 🟥 **36** 3V3(OUT) → OLED VCC, ENS160 VCC, RTC VCC, GPS            |
+| ⬜ **6** GP4                                                 | ⬜ **35** ADC_VREF                                            |
+| ⬜ **7** GP5                                                 | ⬜ **34** GP28 ADC2                                           |
+| ⬜ **8** GND                                                 | ⬛ **33** GND / AGND → OLED GND, ENS160 GND, RTC GND          |
+| ⬜ **9** GP6                                                 | ⬜ **32** GP27 ADC1                                           |
+| ⬜ **10** GP7                                                | ⬜ **31** GP26 ADC0                                           |
+| 🔵 **11** GP8 → GPS RX                                       | ⬜ **30** RUN                                                 |
+| 🟠 **12** GP9 → GPS TX                                       | ⬜ **29** GP22                                                |
+| ⬛ **13** GND → GPS GROUND                                   | 🟪 **28** GND → BUTTON GND                                   |
+| ⬜ **14** GP10                                               | ⬜ **27** GP21                                                |
+| ⬜ **15** GP11                                               | ⬜ **26** GP20                                                |
+| ⬜ **16** GP12                                               | ⬜ **25** GP19                                                |
+| ⬜ **17** GP13                                               | ⬜ **24** GP18                                                |
+| ⬛ **18** GND                                                 | ⬜ **23** GND                                                 |
+| ⬜ **19** GP14                                               | ⬜ **22** GP17                                                |
+| 🟪 **20** GP15 → BUTTON                                      | ⬜ **21** GP16                                                |
 
-    # ----------------------------
-    # Logo helpers (pixel-accurate; avoids MONO_VLSB blit confusion)
-    # ----------------------------
-    def _logo_pixel(self, data, lw, x, y):
-        idx = x + (y >> 3) * lw
-        b = data[idx]
-        return (b >> (y & 7)) & 1
 
-    def _blit_logo_fixed(self, oled, x0, y0):
-        lw = int(getattr(logo_airbuddy, "WIDTH", 0))
-        lh = int(getattr(logo_airbuddy, "HEIGHT", 0))
-        data = getattr(logo_airbuddy, "DATA", None)
+**Notes:**
+- All I²C devices share **GP0 (SDA)** and **GP1 (SCL)**
+- All peripherals are powered from **3V3(OUT)** (not VBUS)
+- All GND pins are common
+- Push button uses **internal pull-up** on GP15
 
-        if (lw <= 0) or (lh <= 0) or (data is None):
-            return False
-
-        if not isinstance(data, (bytes, bytearray)):
-            try:
-                data = bytes(data)
-            except Exception:
-                return False
-
-        sw = int(getattr(oled, "width", 128))
-        sh = int(getattr(oled, "height", 64))
-
-        fb = getattr(oled, "oled", None)
-        if fb is None:
-            return False
-
-        for yy in range(lh):
-            dy = (lh - 1 - yy) if self.flip_y else yy
-            sy = y0 + yy
-            if sy < 0 or sy >= sh:
-                continue
-
-            for xx in range(lw):
-                dx = (lw - 1 - xx) if self.flip_x else xx
-                sx = x0 + xx
-                if sx < 0 or sx >= sw:
-                    continue
-
-                if self._logo_pixel(data, lw, dx, dy):
-                    fb.pixel(sx, sy, 1)
-
-        return True
-
-    # ----------------------------
-    # Time helpers (wrap-safe)
-    # ----------------------------
-    def _now_ms(self):
-        try:
-            return time.ticks_ms()
-        except Exception:
-            return int(time.time() * 1000)
-
-    def _elapsed_ms(self, now_ms):
-        """
-        Wrap-safe elapsed time in ms.
-        """
-        if self._start_ms is None:
-            self._start_ms = now_ms
-            return 0
-        try:
-            return time.ticks_diff(now_ms, self._start_ms)
-        except Exception:
-            return now_ms - self._start_ms
-
-    def _anim_step(self, period_ms=1000):
-        """
-        Returns 0..4:
-          0: "."
-          1: ".."
-          2: "..."
-          3: ""   (blank pause)
-          4: ""   (blank pause)
-        """
-        now = self._now_ms()
-        elapsed = self._elapsed_ms(now)
-        return int(elapsed // int(period_ms)) % 5
-
-    def _animated_line(self, base, period_ms=1000):
-        step = self._anim_step(period_ms)
-        if step == 0:
-            return base + "."
-        if step == 1:
-            return base + ".."
-        if step == 2:
-            return base + "..."
-        return base
-
-    # ----------------------------
-    # Core renderer
-    # ----------------------------
-    def render(self, oled, line="Know your air...", animate=False, period_ms=1000):
-        fb = getattr(oled, "oled", None)
-        if fb is None:
-            return
-
-        fb.fill(0)
-
-        writer = getattr(oled, "f_med", None) or getattr(oled, "f_small", None)
-        if writer is None:
-            return
-
-        if animate:
-            base = line.rstrip(". ")
-            line_to_draw = self._animated_line(base, period_ms)
-        else:
-            line_to_draw = line
-
-        lw = int(getattr(logo_airbuddy, "WIDTH", 0))
-        lh = int(getattr(logo_airbuddy, "HEIGHT", 0))
-        use_logo = (lw > 0 and lh > 0 and lw <= oled.width and lh <= oled.height)
-
-        _, line_h = writer.size(line_to_draw)
-
-        total_h = (lh + self.gap + line_h) if use_logo else line_h
-        y0 = max(0, (oled.height - total_h) // 2)
-
-        if use_logo:
-            logo_x = max(0, (oled.width - lw) // 2)
-            ok = self._blit_logo_fixed(oled, logo_x, y0)
-            line_y = y0 + lh + self.gap if ok else y0
-        else:
-            line_y = y0
-
-        oled.draw_centered(writer, line_to_draw, line_y)
-        fb.show()
