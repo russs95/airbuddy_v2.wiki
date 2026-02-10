@@ -1,6 +1,6 @@
-## Welcome to the airbuddy_v2 wiki!
+## Welcome to the airbuddy v2 wiki!
 
-This wiki is develop off of the airBuddy 1.0 wiki, and we'll keep devleping it and evolving it as we go!
+Documentation is important!  This wiki is developed off of the airBuddy 1.0 wiki, and we'll keep developing and documenting our work as we go!
 
 Right now (February 2026) we're in full development mode, so check back for updates to both code and our documentation here in the wiki.
 
