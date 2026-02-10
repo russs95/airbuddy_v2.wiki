@@ -1,10 +1,11 @@
 ## Raspberry Pi Pico W — AirBuddy 2.1 Wiring
 
+The main board we're focused on for version 2.1 is the Rasberry Pi Pico (ideally with Wifi).  Here's how the board looks and its verious pins:
 
-https://circuitdigest.com/sites/default/files/inlineimages/u3/Raspberry-Pi-Pico-Pin-Diagram.png
+![Pi Pico pin schema](https://circuitdigest.com/sites/default/files/inlineimages/u3/Raspberry-Pi-Pico-Pin-Diagram.png)
 
-**Orientation:** USB UP  
-**Right column order:** Top → bottom corresponds to physical pins **40 → 21**
+### Here's how we are using the pins thus far:
+
 
 | Left Side (Pins 1–20)                                      | Right Side (Pins 40–21)                                      |
 |------------------------------------------------------------|--------------------------------------------------------------|
@@ -29,10 +30,29 @@ https://circuitdigest.com/sites/default/files/inlineimages/u3/Raspberry-Pi-Pico-
 | ⬜ **19** GP14                                               | ⬜ **22** GP17                                                |
 | 🟪 **20** GP15 → BUTTON                                      | ⬜ **21** GP16                                                |
 
+**Orientation:** USB UP  
+**Right column order:** Top → bottom corresponds to physical pins **40 → 21**
 
 **Notes:**
 - All I²C devices share **GP0 (SDA)** and **GP1 (SCL)**
 - All peripherals are powered from **3V3(OUT)** (not VBUS)
 - All GND pins are common
 - Push button uses **internal pull-up** on GP15
+
+
+## 🎨 Color Legend
+
+| Symbol | Color | Meaning |
+|--------|-------|--------|
+| 🟥 | Red | 3.3V Power |
+| ⬛ | Black | Ground (GND) |
+| 🟨 | Yellow | I²C Data (SCL) |
+| 🟩 | Green | I²C Clock (SDA) |
+| 🟦 | RX | i.e. GPS RXO |
+| 🟧 | TX | i.e GPS TXO   |
+| 🟪 | Purple | Button |
+
+| ⚪ | — | Unused / Available GPIO |
+
+---
 
