@@ -6,7 +6,7 @@ Right now (February 2026) we're in full development mode, so check back for upda
 
 ### Pages so far...
 
-* Project components chart
-* Pico wiring schema
+* [Project components chart](components)
+* [Pico Wiring Schema](Pico-Wiring)
 * Wifi configuration
 
