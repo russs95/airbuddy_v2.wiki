@@ -4,7 +4,8 @@ The main board we're focused on for version 2.1 is the Rasberry Pi Pico (ideally
 
 ![Pi Pico pin schema](https://circuitdigest.com/sites/default/files/inlineimages/u3/Raspberry-Pi-Pico-Pin-Diagram.png)
 
-### Here's how we are using the pins thus far:
+### AirBuddy Wiring Map
+Here's how we are using the pins thus far with female/female jumper cables.  We highly recommend following our selection of colors for your wires.  We'll be sticking to this wire color schema in future versions.
 
 
 | Left Side (Pins 1–20)                                      | Right Side (Pins 40–21)                                      |
