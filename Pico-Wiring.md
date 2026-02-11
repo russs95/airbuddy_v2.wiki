@@ -11,8 +11,8 @@ Here's how we are using the pins thus far with female/female jumper cables.  We 
 | Left Side (Pins 1–20)                                      | Right Side (Pins 40–21)                                      |
 |------------------------------------------------------------|--------------------------------------------------------------|
 | 🟩 **1** GP0 → OLED (SDA), ENS160 (SDA), RTC (SDA)           | ⬜ **40** VBUS                                                |
-| 🟨 **2** GP1 → OLED (SCL), ENS160 (SCL), RTC (SCL)           | ⬜ **39** 5V IN from BATTERY                                  |
-| ⬜ **3** GND                                                 | ⬛ **38** GND from BATTERY                                    |
+| 🟨 **2** GP1 → OLED (SCL), ENS160 (SCL), RTC (SCL)           | 🔴 **39** 5V IN from BATTERY                                  |
+| ⬜ **3** GND                                                 | ⚫ **38** GND from BATTERY                                    |
 | ⬜ **4** GP2                                                 | ⬜ **37** 3V3_EN                                              |
 | ⬜ **5** GP3                                                 | 🟥 **36** 3V3(OUT) → OLED VCC, ENS160 VCC, RTC VCC, GPS            |
 | ⬜ **6** GP4                                                 | ⬜ **35** ADC_VREF                                            |
@@ -47,6 +47,8 @@ Here's how we are using the pins thus far with female/female jumper cables.  We 
 |--------|-------|--------|
 | 🟥 | Red | 3.3V Power |
 | ⬛ | Black | Ground (GND) |
+| 🔴 | Red | 5V Power |
+| ⚫ | Black | 5V Ground (GND) |
 | 🟨 | Yellow | I²C Data (SCL) |
 | 🟩 | Green | I²C Clock (SDA) |
 | 🟦 | RX | i.e. GPS RXO |
