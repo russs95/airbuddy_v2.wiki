@@ -1,10 +1,8 @@
-# AirBuddy --- Interface Click Logic
-
-This document defines the complete button-driven navigation system for
+This document defines the complete one-button-driven navigation system for
 AirBuddy 2.1.
 
-AirBuddy uses **one physical button** and multiple click patterns to
-drive the entire UI.
+AirBuddy uses a super simple **one physical button** and multiple click patterns to
+drive the entire UI!  And it works just awesome...
 
 ------------------------------------------------------------------------
 
