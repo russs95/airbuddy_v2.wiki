@@ -1,108 +1,101 @@
-<img width="1366" height="780" alt="image" src="https://github.com/user-attachments/assets/7427fde3-26a3-4e86-bca1-ef892446600d" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/7427fde3-26a3-4e86-bca1-ef892446600d" />
 
-# AirBuddy ESP32 Wiring Map
+### AirBuddy Wiring Map (ESP32 DevKit – ESP-WROOM-32)
 
-**Board:** ESP32 DevKit (30‑pin typical layout)\
-**Orientation:** USB Connector at TOP
+Here’s how we are wiring AirBuddy on the ESP32 board using female/female jumper cables.  
+We strongly recommend following this color schema to stay consistent across builds.
 
-------------------------------------------------------------------------
+---
 
-## 🔌 AirBuddy Wiring Map -- ESP32
+| Left Side (Pins 15–1)                                      | Right Side (Pins 15–1)                                      |
+|------------------------------------------------------------|-------------------------------------------------------------|
+| 🟩 **15** ENABLE                                           | 🟦 **15** GPIO23 (MOSI) – Unused                           |
+| ⬜ **14** GPIO36 (VP)                                      | 🟨 **14** GPIO22 → I²C SCL (OLED, ENS160, RTC)             |
+| ⬜ **13** GPIO39 (VN)                                      | ⬜ **13** GPIO1 (TX0)                                       |
+| ⬜ **12** GPIO34                                           | ⬜ **12** GPIO3 (RX0)                                       |
+| ⬜ **11** GPIO35                                           | 🟩 **11** GPIO21 → I²C SDA (OLED, ENS160, RTC)             |
+| ⬜ **10** GPIO32                                           | ⬜ **10** GPIO19                                            |
+| ⬜ **9** GPIO33                                            | ⬜ **9** GPIO18                                             |
+| ⬜ **8** GPIO25                                            | ⬜ **8** GPIO5                                              |
+| ⬜ **7** GPIO26                                            | 🟠 **7** GPIO17 → GPS TX                                   |
+| ⬜ **6** GPIO27                                            | 🔵 **6** GPIO16 → GPS RX                                   |
+| ⬜ **5** GPIO14                                            | ⬜ **5** GPIO4                                              |
+| ⬜ **4** GPIO12                                            | ⬜ **4** GPIO2                                              |
+| ⬜ **3** GPIO13                                            | 🟪 **3** GPIO15 → BUTTON                                   |
+| ⬛ **2** GND                                               | ⬛ **2** GND                                                |
+| 🔴 **1** VIN (5V input if needed)                         | 🟥 **1** 3.3V → OLED VCC, ENS160 VCC, RTC VCC, GPS        |
 
-  -----------------------------------------------------------------------
-  Left Side (USB UP)                 Right Side (USB UP)
-  ---------------------------------- ------------------------------------
-  🟥 **3V3** → OLED VCC, ENS160 VCC, 🔴 **VIN (5V IN from Battery)**
-  RTC VCC, GPS VCC                   
+---
 
-  ⬛ **GND** → OLED GND, ENS160 GND, ⚫ **GND (Battery GND)**
-  RTC GND                            
+**Orientation:**  
+USB connector at the bottom.  
+Pin numbering follows the graphic you provided (top to bottom on each side).
 
-  🟩 **GPIO21** → OLED SDA, ENS160   ⬜ GPIO19
-  SDA, RTC SDA                       
+---
 
-  🟨 **GPIO22** → OLED SCL, ENS160   ⬜ GPIO18
-  SCL, RTC SCL                       
+## 🔌 Active Connections
 
-  🟦 **GPIO16** ← GPS TX             ⬜ GPIO5
+### I²C Bus (Shared)
 
-  🟧 **GPIO17** → GPS RX             ⬜ GPIO4
-
-  🟪 **GPIO15** → BUTTON (internal   ⬜ GPIO2
-  pull-up)                           
-
-  ⬜ GPIO13                          ⬜ GPIO23
-
-  ⬜ GPIO12                          ⬜ GPIO14
-
-  ⬜ GPIO27                          ⬜ GPIO25
-
-  ⬜ GPIO26                          ⬜ GPIO33
-
-  ⬜ GPIO32                          ⬜ GPIO35 (input only)
-
-  ⬜ GPIO34 (input only)             ⬜ GPIO39 (input only)
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-## 📌 Notes (ESP32-Specific)
-
-### I²C Bus
-
--   SDA → **GPIO21**
--   SCL → **GPIO22**
--   All I²C devices share this bus
--   400kHz supported
-
-------------------------------------------------------------------------
+- 🟩 **GPIO21 → SDA**
+- 🟨 **GPIO22 → SCL**
+- Used by:
+  - OLED
+  - ENS160
+  - AHT21 (if present)
+  - DS3231 RTC
 
 ### GPS (UART2)
 
--   UART ID = 2
--   TX (ESP → GPS RX) → **GPIO17**
--   RX (ESP ← GPS TX) → **GPIO16**
--   Baud: **9600**
+- 🟠 **GPIO17 → GPS TX**
+- 🔵 **GPIO16 → GPS RX**
+- UART ID: 2
+- Baud: 9600
 
-------------------------------------------------------------------------
+### Push Button
 
-### Button
-
--   GPIO15 with internal pull-up
--   Connect other leg to GND
--   If boot issues occur, move to GPIO27
-
-------------------------------------------------------------------------
+- 🟪 **GPIO15 → Button signal**
+- Other side → GND
+- Uses internal pull-up
 
 ### Power
 
--   All sensors powered from **3V3**
--   VIN = 5V battery input
--   All grounds common
+- 🟥 **3.3V → All 3.3V peripherals**
+- ⬛ **All GNDs common**
+- 🔴 **VIN** only if powering board externally
 
-------------------------------------------------------------------------
+---
 
 ## 🎨 Color Legend
 
-  Symbol   Color    Meaning
-  -------- -------- ----------------
-  🟥       Red      3.3V Power
-  🔴       Red      5V Power
-  ⬛       Black    Ground
-  🟩       Green    I²C SDA
-  🟨       Yellow   I²C SCL
-  🟦       Blue     GPS RX
-  🟧       Orange   GPS TX
-  🟪       Purple   Button
-  ⬜       ---      Available GPIO
+| Symbol | Color | Meaning |
+|--------|-------|--------|
+| 🟥 | Red | 3.3V Power |
+| 🔴 | Red | 5V / VIN |
+| ⬛ | Black | Ground (GND) |
+| 🟩 | Green | I²C SDA |
+| 🟨 | Yellow | I²C SCL |
+| 🔵 | Blue | UART RX |
+| 🟠 | Orange | UART TX |
+| 🟪 | Purple | Button |
+| ⬜ | — | Unused / Available GPIO |
 
-------------------------------------------------------------------------
+---
 
-## ⚠️ Important ESP32 Safety Notes
+## ⚠️ ESP32 Important Notes
 
--   Do **NOT** use GPIO 6--11 (flash pins).
--   GPIO34--39 are input-only.
--   Avoid holding GPIO0 LOW during boot (enters flash mode).
--   If board repeatedly enters download mode, check BOOT button or GPIO0
-    wiring.
+- ❌ **Do NOT use GPIO 6–11** (connected to internal flash)
+- ⚡ Always power sensors from **3.3V**, not 5V
+- I²C default speed: **400kHz**
+- Most SSD1306 OLEDs are **0x3C**, some are **0x3D**
 
+---
+
+This matches your `board_esp32.py` HAL:
+
+```python
+I2C_SDA = 21
+I2C_SCL = 22
+
+GPS_TX_PIN = 17
+GPS_RX_PIN = 16
