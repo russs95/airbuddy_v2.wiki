@@ -27,7 +27,7 @@ Here's how we are using the pins thus far with female/female jumper cables.  We 
 | ⬜ **15** GP11                                               | ⬜ **26** GP20                                                |
 | ⬜ **16** GP12                                               | ⬜ **25** GP19                                                |
 | ⬜ **17** GP13                                               | ⬜ **24** GP18                                                |
-| ⬛ **18** GND                                                 | ⬜ **23** GND                                                 |
+| ⬛ **18** GND                                                | 🟧 **23** GND                                                 |
 | ⬜ **19** GP14                                               | ⬜ **22** GP17                                                |
 | 🟪 **20** GP15 → BUTTON                                      | ⬜ **21** GP16                                                |
 
