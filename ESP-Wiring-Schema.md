@@ -15,13 +15,13 @@ We strongly recommend following this color schema to stay consistent across buil
 | ⬜ **12** GPIO34                                           | ⬜ **12** GPIO3 (RX0)                                       |
 | ⬜ **11** GPIO35                                           | 🟩 **11** GPIO21 → I²C SDA (OLED, ENS160, RTC)             |
 | ⬜ **10** GPIO32                                           | ⬜ **10** GPIO19                                            |
-| ⬜ **9** GPIO33                                            | ⬜ **9** GPIO18                                             |
+| ⬜ **9** GPIO33                                            | 🟧 **9** GPIO18    → LED LIGHT PIN                                          |
 | ⬜ **8** GPIO25                                            | ⬜ **8** GPIO5                                              |
 | ⬜ **7** GPIO26                                            | 🟠 **7** GPIO17 → GPS TX                                   |
 | ⬜ **6** GPIO27                                            | 🔵 **6** GPIO16 → GPS RX                                   |
 | ⬜ **5** GPIO14                                            | ⬜ **5** GPIO4                                              |
-| ⬜ **4** GPIO12                                            | ⬜ **4** GPIO2                                              |
-| ⬜ **3** GPIO13                                            | 🟪 **3** GPIO15 → BUTTON                                   |
+| ⬜ **4** GPIO12                                            | 🟪 **4** GPIO2  → BUTTON                                              |
+| ⬜ **3** GPIO13                                            | ⬜ **3** GPIO15                                   |
 | ⬛ **2** GND                                               | ⬛ **2** GND                                                |
 | 🔴 **1** VIN (5V input if needed)                         | 🟥 **1** 3.3V → OLED VCC, ENS160 VCC, RTC VCC, GPS        |
 
