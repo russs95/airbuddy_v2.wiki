@@ -1,0 +1,226 @@
+Welcome to **AirBuddy**! 
+
+AirBuddy is a home-first air quality monitoring device designed to help
+communities understand and improve the air they breathe. By measuring
+indoor air conditions and sharing insights across homes and communities,
+we can take action against the emissions... and emiters.
+
+Don't worry if you're new to microcontrollers or MicroPython. We've worked hard to make this easy.  This guide
+will walk you step-by-step through the setup process. If you follow the
+steps below carefully, you should have your AirBuddy up and
+running in a jiffy.
+
+------------------------------------------------------------------------
+
+# Overview of the Setup Process
+
+The AirBuddy setup process has five main steps:
+
+1.  Create your Buwana AirBuddy account and register your device\
+2.  Install MicroPython firmware on your board\
+3.  Download the AirBuddy code\
+4.  Run the installation script and configure your device\
+5.  Wire your sensors and boot the system
+
+Once complete, your AirBuddy will begin sending telemetry to your
+dashboard.
+
+------------------------------------------------------------------------
+
+# 1. Create Your AirBuddy Account
+
+Before setting up your device, you will need to create an **
+AirBuddy account**.  We proudly use the awesome Buwana regenerative account system to avoid all the big corporate platforms (which happen to be the some of the world's biggest emitters!).  If you already have a Buwana account (for other awesome regenerative apps like GoBrik and Earthcal) then simmply use your existing credentials to log in and connect to AirBuddy.
+
+Your AirBuddy account allows you to:
+
+-   Register your home
+-   Register your room
+-   Register your AirBuddy device
+-   Receive the **device key** required for configuration
+-   Connect to a Buwana Community
+-   Connect to your local watershed region (yes to ecological borders and no to political ones!).
+
+Please sign up here:
+
+https://buwana.ecobricks.org/en/signup-1.php?app=airb_ca090536efc8
+
+After signing up:
+
+1.  Open up your Dashboard and look for the form at the bottom to register your device
+2.  Create your home\
+3.  Add a room\
+4.  Register your AirBuddy device
+
+Once the device is registered you will receive:
+
+-   Your **device ID**
+-   Your **device key**
+
+These will be required when running the installation script later in
+this guide.
+
+------------------------------------------------------------------------
+
+# 2. Install MicroPython Firmware
+
+AirBuddy runs on **MicroPython**, a lightweight version of Python
+designed for microcontrollers.
+
+Before installing the AirBuddy software, you must first install the
+correct firmware for your board.
+
+We currently support:
+
+-   ESP32 microcontrollers
+-   Raspberry Pi Pico / RP2040 boards
+
+Download the firmware for your board from the official MicroPython
+website:
+
+## ESP32 Firmware
+https://micropython.org/download/ESP32_GENERIC/
+
+Instructions for flashing ESP32 firmware will be added here.
+
+------------------------------------------------------------------------
+
+## Pico / RP2040 Firmware
+
+Downloaded the latest version (bolded) here:
+
+https://micropython.org/download/rp2-pico/
+
+Installation is simple:
+
+1.  Hold the **BOOTSEL button**
+2.  Plug the Pico into your computer
+3.  A drive called **RPI-RP2** will appear
+4.  Drag the `.uf2` firmware file onto that drive
+
+The board will reboot automatically with MicroPython installed.
+
+------------------------------------------------------------------------
+
+# 3. Install the AirBuddy Software
+
+If you prefer, you can start the AirBuddy installer with a single command:
+
+bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/boots
+
+If that fails, you can do it the (slightly) more complex manual way.
+
+Run:
+
+    git clone https://github.com/russs95/airbuddy_v2
+    cd airbuddy_v2
+
+
+------------------------------------------------------------------------
+
+# 4. Run the AirBuddy Installation Script
+
+AirBuddy includes an installation script that copies the necessary
+software to your device and helps configure it.
+
+Run the installer:
+
+    ./scripts/install_airbuddy.sh
+
+The installer will guide you through the setup.
+
+Before running it, make sure you have the following information ready:
+
+-   Your **WiFi network name**
+-   Your **WiFi password**
+-   Your **AirBuddy device ID**
+-   Your **AirBuddy device key**
+-   Whether you want **GPS enabled**
+-   Whether you want **telemetry uploads enabled**
+-   How often the device should upload data (in seconds)
+-   Your **timezone offset from UTC (in minutes)**
+-   The **AirBuddy server address** (default will be provided)
+
+These values will be used to automatically generate your device
+configuration.
+
+------------------------------------------------------------------------
+
+# 5. Wire Your Sensors
+
+AirBuddy requires several sensors and components connected to your
+board.
+
+Follow the wiring guide for your board:
+
+## ESP32 Wiring Guide
+
+https://github.com/russs95/airbuddy_v2/wiki/ESP-Wiring-Schema
+
+## Pico Wiring Guide
+
+https://github.com/russs95/airbuddy_v2/wiki/Pico-Wiring
+
+------------------------------------------------------------------------
+
+# 6. Boot Your AirBuddy
+
+Once everything is installed and wired:
+
+1.  Plug in your AirBuddy device
+2.  The system will boot automatically
+3.  The OLED display will activate
+
+AirBuddy uses a **single-button click interface**.
+
+You can navigate between screens by clicking the button.
+
+Learn how the interface works here:
+
+https://github.com/russs95/airbuddy_v2/wiki/AirBuddy-%E2%80%94-Interface-Click-Logic
+
+------------------------------------------------------------------------
+
+# Check Your AirBuddy Dashboard
+
+Once your device connects to WiFi and begins transmitting telemetry, you
+can view the data on your dashboard.
+
+Visit:
+
+https://air2.earthen.io/
+
+Log in using your **Buwana account** and confirm that your sensor data
+is arriving.
+
+------------------------------------------------------------------------
+
+# Troubleshooting
+
+If something doesn't work the first time, don't worry. Most setup issues
+are easy to resolve.
+
+Start by checking:
+
+-   The **AirBuddy Wiki**
+-   The wiring guides
+-   Your configuration answers
+
+If you still need help, you can ask questions on the project repository:
+
+https://github.com/russs95/airbuddy_v2
+
+More troubleshooting guidance will be added here in future updates.
+
+------------------------------------------------------------------------
+
+# Welcome to the AirBuddy Network
+
+By running an AirBuddy device you are helping build a
+**community-powered air monitoring network**.
+
+When many homes in a neighborhood measure their air together,
+communities can better understand pollution sources and advocate for
+cleaner environments.
+
+Thank you for being part of the solution.
