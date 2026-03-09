@@ -1,9 +1,4 @@
-Welcome to **AirBuddy**! 
-
-AirBuddy is a home-first air quality monitoring device designed to help
-communities understand and improve the air they breathe. By measuring
-indoor air conditions and sharing insights across homes and communities,
-we can take action against the emissions... and emiters.
+If you're just getting going with setting up your airBuddy, you're in the right place.
 
 Don't worry if you're new to microcontrollers or MicroPython. We've worked hard to make this easy.  This guide
 will walk you step-by-step through the setup process. If you follow the
@@ -23,7 +18,7 @@ The AirBuddy setup process has five main steps:
 5.  Wire your sensors and boot the system
 
 Once complete, your AirBuddy will begin sending telemetry to your
-dashboard.
+very own home dashboard!  Cool?  Let's get started....
 
 ------------------------------------------------------------------------
 
@@ -35,7 +30,7 @@ AirBuddy account**.  We proudly use the awesome Buwana regenerative account syst
 Your AirBuddy account allows you to:
 
 -   Register your home
--   Register your room
+-   Register your room(s)
 -   Register your AirBuddy device
 -   Receive the **device key** required for configuration
 -   Connect to a Buwana Community
@@ -106,14 +101,14 @@ The board will reboot automatically with MicroPython installed.
 
 If you prefer, you can start the AirBuddy installer with a single command:
 
-bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/boots
+`bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/boots`
 
 If that fails, you can do it the (slightly) more complex manual way.
 
 Run:
 
-    git clone https://github.com/russs95/airbuddy_v2
-    cd airbuddy_v2
+   `git clone https://github.com/russs95/airbuddy_v2`
+    `cd airbuddy_v2`
 
 
 ------------------------------------------------------------------------
@@ -125,7 +120,7 @@ software to your device and helps configure it.
 
 Run the installer:
 
-    ./scripts/install_airbuddy.sh
+    `./scripts/install_airbuddy.sh`
 
 The installer will guide you through the setup.
 
