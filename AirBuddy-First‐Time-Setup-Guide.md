@@ -76,7 +76,39 @@ website:
 ## ESP32 Firmware
 https://micropython.org/download/ESP32_GENERIC/
 
-Instructions for flashing ESP32 firmware will be added here.
+
+## ESP32 Firmware
+https://micropython.org/download/ESP32_GENERIC/
+
+First, install the tools you'll need:
+
+`sudo apt update
+sudo apt install python3-pip python3-venv
+pip install --user esptool mpremote`
+
+Plug it in and check the port:
+
+`ls /dev/ttyUSB*`
+
+Typical result:
+
+/dev/ttyUSB0
+
+Erase what was there before:
+
+`esptool.py --chip esp32 --port /dev/ttyUSB0 erase_flash`
+
+Flash the firmware you've downloaded:
+
+`esptool --port /dev/ttyUSB0 --baud 460800 write-flash -z 0x1000 ~/Downloads/ESP32_GENERIC-20251209-v1.27.0.bin'
+
+Test that you can now access the ESP32 by mpremote:
+
+`mpremote connect /dev/ttyUSB0 repl1
+
+Done!
+
+
 
 ------------------------------------------------------------------------
 
