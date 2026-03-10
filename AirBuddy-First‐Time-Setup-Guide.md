@@ -100,11 +100,15 @@ Erase what was there before:
 
 Flash the firmware you've downloaded:
 
-`esptool --port /dev/ttyUSB0 --baud 460800 write-flash -z 0x1000 ~/Downloads/ESP32_GENERIC-20251209-v1.27.0.bin'
+`
+esptool --port /dev/ttyUSB0 --baud 460800 write-flash -z 0x1000 ~/Downloads/ESP32_GENERIC-20251209-v1.27.0.bin
+`
 
 Test that you can now access the ESP32 by mpremote:
 
-`mpremote connect /dev/ttyUSB0 repl1
+`
+mpremote connect /dev/ttyUSB0 repl
+`
 
 Done!
 
@@ -133,7 +137,9 @@ The board will reboot automatically with MicroPython installed.
 
 If you prefer, you can start the AirBuddy installer with a single command:
 
-`bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/boots`
+`
+bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/bootstrap_airbuddy.sh
+`
 
 If that fails, you can do it the (slightly) more complex manual way.
 
