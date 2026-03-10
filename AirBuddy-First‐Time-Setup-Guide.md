@@ -135,29 +135,10 @@ The board will reboot automatically with MicroPython installed.
 
 # 3. Install the AirBuddy Software
 
-If you prefer, you can start the AirBuddy installer with a single command:
-
-   `bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/bootstrap_airbuddy.sh
-`
-
-If that fails, you can do it the (slightly) more complex manual way.
-
-Run:
-
-   `git clone https://github.com/russs95/airbuddy_v2`
-    `cd airbuddy_v2`
-
-
-------------------------------------------------------------------------
-
-# 4. Run the AirBuddy Installation Script
-
 AirBuddy includes an installation script that copies the necessary
-software to your device and helps configure it.
+software to your device and helps configure it with a single command:
 
-Run the installer:
-
-    `./scripts/install_airbuddy.sh`
+   `bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/bootstrap_airbuddy.sh)
 
 The installer will guide you through the setup.
 
@@ -175,6 +156,16 @@ Before running it, make sure you have the following information ready:
 
 These values will be used to automatically generate your device
 configuration.
+
+# Regular Git Installation
+
+
+If the installer fails, you can do installation the (slightly) more complex manual way.
+
+Run:
+
+   `git clone https://github.com/russs95/airbuddy_v2`
+    `cd airbuddy_v2`
 
 ------------------------------------------------------------------------
 
