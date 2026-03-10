@@ -137,8 +137,7 @@ The board will reboot automatically with MicroPython installed.
 
 If you prefer, you can start the AirBuddy installer with a single command:
 
-`
-bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/bootstrap_airbuddy.sh
+   `bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/bootstrap_airbuddy.sh
 `
 
 If that fails, you can do it the (slightly) more complex manual way.
