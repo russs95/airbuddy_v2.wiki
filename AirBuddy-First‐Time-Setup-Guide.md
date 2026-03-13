@@ -76,10 +76,6 @@ website:
 ## ESP32 Firmware
 https://micropython.org/download/ESP32_GENERIC/
 
-
-## ESP32 Firmware
-https://micropython.org/download/ESP32_GENERIC/
-
 First, install the tools you'll need:
 
 `sudo apt update
@@ -118,7 +114,7 @@ Done!
 
 ## Pico / RP2040 Firmware
 
-Downloaded the latest version (bolded) here:
+Downloaded the latest version of the firmware from this page.  Whether your using a Pico or a generic RP2040, the firmward works on both. Look for the bolded download:
 
 https://micropython.org/download/rp2-pico/
 
@@ -138,11 +134,11 @@ The board will reboot automatically with MicroPython installed.
 AirBuddy includes an installation script that copies the necessary
 software to your device and helps configure it with a single command:
 
-   `bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/bootstrap_airbuddy.sh)
+   `bash <(curl -fsSL https://raw.githubusercontent.com/russs95/airbuddy_v2/main/scripts/bootstrap_airbuddy.sh)`
 
 The installer will guide you through the setup.
 
-Before running it, make sure you have the following information ready:
+Before running it, it good to have your configuration options ready to go.  You'll need:
 
 -   Your **WiFi network name**
 -   Your **WiFi password**
