@@ -20,8 +20,8 @@ We strongly recommend following this color schema to stay consistent across buil
 | ⬜ **7** GPIO26                                            | 🟠 **7** GPIO17 → GPS TX                                   |
 | ⬜ **6** GPIO27                                            | 🔵 **6** GPIO16 → GPS RX                                   |
 | ⬜ **5** GPIO14                                            | ⬜ **5** GPIO4                                              |
-| ⬜ **4** GPIO12                                            | 🟪 **4** GPIO2  → BUTTON                                              |
-| ⬜ **3** GPIO13                                            | ⬜ **3** GPIO15                                   |
+| ⬜ **4** GPIO12                                            | ⬜ **4** GPIO2                                             |
+| ⬜ **3** GPIO13                                            | 🟪 **3** GPIO15 → BUTTON                                   |
 | ⬛ **2** GND                                               | ⬛ **2** GND                                                |
 | 🔴 **1** VIN (5V input if needed)                         | 🟥 **1** 3.3V → OLED VCC, ENS160 VCC, RTC VCC, GPS        |
 
