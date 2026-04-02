@@ -22,12 +22,12 @@ Here's how we are using the pins thus far with female/female jumper cables.  We 
 | ⬜ **10** GP7                                                | ⬜ **31** GP26 ADC0                                           |
 | 🔵 **11** GP8 → GPS RX                                       | ⬜ **30** RUN                                                 |
 | 🟠 **12** GP9 → GPS TX                                       | ⬜ **29** GP22                                                |
-| ⬛ **13** GND → GPS GROUND                                   | 🟪 **28** GND → BUTTON GND                                   |
+| ⬜ **13** GND → Could be for GPS                             | 🟪 **28** GND → BUTTON GND                                   |
 | ⬜ **14** GP10                                               | ⬜ **27** GP21                                                |
 | ⬜ **15** GP11                                               | ⬜ **26** GP20                                                |
 | ⬜ **16** GP12                                               | ⬜ **25** GP19                                                |
-| ⬜ **17** GP13                                               | ⬜ **24** GP18                                                |
-| ⬛ **18** GND                                                | 🟧 **23** GND                                                 |
+| ⬜ **17** GP13                                               | 🟧 **24** Push Button LED                                     |
+| ⬜ **18** GND                                                | ⬜ **23** GND Could be for LED                                |
 | ⬜ **19** GP14                                               | ⬜ **22** GP17                                                |
 | 🟪 **20** GP15 → BUTTON                                      | ⬜ **21** GP16                                                |
 
