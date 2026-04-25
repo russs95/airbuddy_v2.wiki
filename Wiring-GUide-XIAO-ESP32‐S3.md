@@ -1,63 +1,52 @@
-![XIAO ESP32-S3 Pinout](https://community-assets.home-assistant.io/original/4X/a/3/4/a3453904312c918df3d68d7e4addb164fd72de5c.jpeg)
+![XIAO ESP32-S3 Pinout](https://p.kagi.com/proxy/image-154-1024x468.png?c=Vfl6XPJbDCiWZ5UKwg9Lo8BihlEKTSJ4r20X3vC41dhmkohmp8vmADbNdp-PeK2mosiJybrUhyZa4l0vDjbULW9Uo9nTQwwiOJKsJcSqQOpBPKAr6UXUIut_O9Hl33jl)
 
-## AirBuddy Wiring Map — Seeed Studio XIAO ESP32-S3
+### AirBuddy Wiring Map — XIAO ESP32-S3
 
-This wiring guide is for the **Seeed Studio XIAO ESP32-S3** AirBuddy build.
+Here's how we are using the pins thus far with female/female jumper cables on the **Seeed Studio XIAO ESP32-S3**.
 
-The XIAO ESP32-S3 is much smaller than the full-size ESP32-S3 development board, so it exposes fewer pins. For AirBuddy, we use one shared I2C bus for the OLED, RTC, SCD41, AHT sensor, and INA219, plus one UART connection for the GPS module.
+This chart matches the board orientation shown above: **USB-C port facing up**, component side visible.
 
-We highly recommend following the wire colors below. Future AirBuddy builds and documentation will follow this same color schema.
+We highly recommend following our selection of colors for your wires. We'll be sticking to this wire color schema in future versions.
+
+| Left Side (Top → Bottom) | Right Side (Top → Bottom) |
+|---|---|
+| ⬜ **1** GPIO1 / A0 / D0 — spare | 🟥 **1** 5V — optional 5V input/output |
+| ⬜ **2** GPIO2 / A1 / D1 — spare | ⚫ **2** GND → shared ground |
+| ⬜ **3** GPIO3 / A2 / D2 — spare | 🟥 **3** 3V3 → OLED VCC, RTC VCC, SCD41 VCC, AHT10/AHT21 VCC, INA219 VCC |
+| 🟪 **4** GPIO4 / A3 / D3 → BUTTON | ⬜ **4** GPIO9 / A10 / D10 / MOSI — spare |
+| 🟩 **5** GPIO5 / A4 / D4 / SDA → OLED SDA, RTC SDA, SCD41 SDA, AHT10/AHT21 SDA, INA219 SDA | ⬜ **5** GPIO8 / A9 / D9 / MISO — spare |
+| 🟨 **6** GPIO6 / A5 / D5 / SCL → OLED SCL, RTC SCL, SCD41 SCL, AHT10/AHT21 SCL, INA219 SCL | ⬜ **6** GPIO7 / A8 / D8 / SCK — spare |
+| 🔵 **7** GPIO43 / D6 / TX → GPS RX | 🟠 **7** GPIO44 / D7 / RX ← GPS TX |
 
 ---
 
-## Recommended Wire Colors
+### Wire Color Schema
 
 | Color | Purpose |
 |---|---|
-| 🟥 Red | 3.3V power |
+| 🟥 Red | Power |
 | ⚫ Black | Ground |
 | 🟩 Green | I2C SDA |
 | 🟨 Yellow | I2C SCL |
-| 🔵 Blue | GPS UART RX/TX line |
-| 🟠 Orange | GPS UART RX/TX line |
+| 🔵 Blue | UART TX from XIAO to GPS RX |
+| 🟠 Orange | UART RX on XIAO from GPS TX |
 | 🟪 Purple | Button signal |
-| ⬜ White | Unused / optional GPIO |
+| ⬜ White | Spare / unused GPIO |
 
 ---
 
-## XIAO ESP32-S3 Pin Use
+### I2C Sensor Bus
 
-| XIAO Pin | ESP32-S3 GPIO | AirBuddy Use | Wire Color |
-|---|---:|---|---|
-| **3V3** | — | OLED VCC, RTC VCC, SCD41 VCC, AHT10/AHT21 VCC, INA219 VCC | 🟥 Red |
-| **GND** | — | Shared ground for all modules | ⚫ Black |
-| **5V** | — | USB 5V / optional external 5V input; usually not used for sensors | ⬜ White |
-| **D0** | GPIO1 | Spare / optional future analog input | ⬜ White |
-| **D1** | GPIO2 | Spare / optional future analog input | ⬜ White |
-| **D2** | GPIO3 | Spare / optional sensor interrupt | ⬜ White |
-| **D3** | GPIO4 | AirBuddy button signal | 🟪 Purple |
-| **D4** | GPIO5 | I2C SDA → OLED, RTC, SCD41, AHT10/AHT21, INA219 | 🟩 Green |
-| **D5** | GPIO6 | I2C SCL → OLED, RTC, SCD41, AHT10/AHT21, INA219 | 🟨 Yellow |
-| **D6** | GPIO43 | UART TX → GPS RX | 🔵 Blue |
-| **D7** | GPIO44 | UART RX ← GPS TX | 🟠 Orange |
-| **D8** | GPIO7 | Spare / optional SPI SCK | ⬜ White |
-| **D9** | GPIO8 | Spare / optional SPI MISO | ⬜ White |
-| **D10** | GPIO9 | Spare / optional SPI MOSI | ⬜ White |
+All I2C modules share the same four wires:
 
----
-
-## I2C Sensor Bus
-
-All I2C modules share the same four lines:
-
-| Module Pin | Connects To XIAO ESP32-S3 |
+| Sensor Pin | XIAO ESP32-S3 Pin |
 |---|---|
 | VCC | 3V3 |
 | GND | GND |
-| SDA | D4 / GPIO5 |
-| SCL | D5 / GPIO6 |
+| SDA | GPIO5 / D4 / SDA |
+| SCL | GPIO6 / D5 / SCL |
 
-AirBuddy currently uses this shared I2C bus for:
+Current AirBuddy I2C modules:
 
 - OLED display
 - RTC module
@@ -65,52 +54,32 @@ AirBuddy currently uses this shared I2C bus for:
 - AHT10 or AHT21 temperature/humidity sensor
 - INA219 voltage/current monitor
 
-### Important I2C Address Notes
-
-Typical addresses:
-
-| Module | Typical I2C Address |
-|---|---:|
-| OLED SSD1306 | `0x3C` |
-| SCD41 | `0x62` |
-| DS3231 RTC | `0x68` |
-| AHT10 / AHT21 | `0x38` |
-| INA219 | commonly `0x40` or configurable |
-
-Do **not** place both an AHT10 and AHT21 on the same I2C bus unless one of them has a different address or you are using an I2C multiplexer. They usually share the same `0x38` address.
-
 ---
 
-## GPS UART Wiring
+### GPS UART Wiring
 
-The GPS module uses UART.
+UART wiring crosses between the XIAO and the GPS module:
 
-| GPS Module Pin | Connects To XIAO ESP32-S3 |
+| GPS Module Pin | XIAO ESP32-S3 Pin |
 |---|---|
-| GPS VCC | 3V3 or 5V, depending on your GPS module |
+| GPS VCC | 3V3 or 5V, depending on GPS module |
 | GPS GND | GND |
-| GPS TX | D7 / GPIO44 / XIAO RX |
-| GPS RX | D6 / GPIO43 / XIAO TX |
+| GPS RX | GPIO43 / D6 / TX |
+| GPS TX | GPIO44 / D7 / RX |
 
-Remember: UART lines cross.
+In plain terms:
 
-- XIAO TX goes to GPS RX
-- XIAO RX goes to GPS TX
-
-If your GPS module only sends data and does not need configuration commands, you may only need:
-
-- GPS TX → XIAO RX / GPIO44
-- GPS GND → XIAO GND
-- GPS VCC → suitable power
+- XIAO TX → GPS RX
+- GPS TX → XIAO RX
 
 ---
 
-## Button Wiring
+### Button Wiring
 
-| Button Pin | Connects To |
+| Button Pin | XIAO ESP32-S3 Pin |
 |---|---|
-| One side of button | D3 / GPIO4 |
-| Other side of button | GND |
+| Button signal | GPIO4 / D3 |
+| Button ground | GND |
 
 Firmware should configure the button pin with an internal pull-up:
 
