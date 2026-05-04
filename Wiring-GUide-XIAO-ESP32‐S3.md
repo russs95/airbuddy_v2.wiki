@@ -85,3 +85,14 @@ Firmware should configure the button pin with an internal pull-up:
 
 ```python
 Pin(4, Pin.IN, Pin.PULL_UP)
+
+
+FLASHING THE XIAO:
+
+pipx install esptool
+esptool.py version
+ERASE:
+esptool.py --chip esp32s3 --port /dev/ttyACM0 erase-flash
+
+Then flash MicroPython:
+esptool.py --chip esp32s3 --port /dev/ttyACM0 --baud 460800 write-flash -z 0x0 ~/Downloads/ESP32_GENERIC_S3-20260406-v1.28.0.bin
