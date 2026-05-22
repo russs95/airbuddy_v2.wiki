@@ -67,6 +67,7 @@ correct firmware for your board.
 
 We currently support:
 
+-   ESP32 S3 
 -   ESP32 microcontrollers
 -   Raspberry Pi Pico / RP2040 boards
 
@@ -112,11 +113,11 @@ Done!
 
 ------------------------------------------------------------------------
 
-## Pico / RP2040 Firmware
+## Pico W / RP2040 Firmware
 
 Downloaded the latest version of the firmware from this page.  Whether your using a Pico or a generic RP2040, the firmward works on both. Look for the bolded download:
 
-https://micropython.org/download/rp2-pico/
+https://micropython.org/download/?vendor=Raspberry%20Pi
 
 Installation is simple:
 
