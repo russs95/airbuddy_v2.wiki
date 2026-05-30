@@ -15,7 +15,7 @@ We highly recommend following our selection of colors for your wires. We'll be s
 | ⬜ **3** GPIO3 / A2 / D2 — spare | 🟥 **3** 3V3 → OLED VCC, RTC VCC, SCD41 VCC, AHT10/AHT21 VCC, INA219 VCC |
 | 🟪 **4** GPIO4 / A3 / D3 → BUTTON | ⬜ **4** GPIO9 / A10 / D10 / MOSI — spare |
 | 🟩 **5** GPIO5 / A4 / D4 / SDA → OLED SDA, RTC SDA, SCD41 SDA, AHT10/AHT21 SDA, INA219 SDA | ⬜ **5** GPIO8 / A9 / D9 / MISO — spare |
-| 🟨 **6** GPIO6 / A5 / D5 / SCL → OLED SCL, RTC SCL, SCD41 SCL, AHT10/AHT21 SCL, INA219 SCL | ⬜ **6** GPIO7 / A8 / D8 / SCK — spare |
+| 🟨 **6** GPIO6 / A5 / D5 / SCL → OLED SCL, RTC SCL, SCD41 SCL, AHT10/AHT21 SCL, INA219 SCL | 🟨 **6** GPIO7 / SERVO signal |
 | 🔵 **7** GPIO43 / D6 / TX → GPS RX | 🟠 **7** GPIO44 / D7 / RX ← GPS TX |
 
 ---
