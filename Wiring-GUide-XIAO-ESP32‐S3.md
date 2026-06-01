@@ -10,7 +10,7 @@ We highly recommend following our selection of colors for your wires. We'll be s
 
 | Left Side (Top → Bottom) | Right Side (Top → Bottom) |
 |---|---|
-| ⬜ **1** GPIO1 / A0 / D0 — spare | 🟥 **1** 5V — optional 5V input/output |
+| 🟨 **1** GPIO1 / A0 / D0 — spare | 🟥 **1** 5V — optional 5V input/output |
 | ⬜ **2** GPIO2 / A1 / D1 — spare | ⚫ **2** GND → shared ground |
 | ⬜ **3** GPIO3 / A2 / D2 — spare | 🟥 **3** 3V3 → OLED VCC, RTC VCC, SCD41 VCC, AHT10/AHT21 VCC, INA219 VCC |
 | 🟪 **4** GPIO4 / A3 / D3 → BUTTON | ⬜ **4** GPIO9 / A10 / D10 / MOSI — spare |
