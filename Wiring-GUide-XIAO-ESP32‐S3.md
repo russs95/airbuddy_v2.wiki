@@ -23,7 +23,7 @@ We highly recommend following the wire color schema below. Future AirBuddy wirin
 | ⬜ **3** GPIO3 / A2 / D2 — spare | 🟥 **3** 3V3 → OLED VCC, RTC VCC, SCD41 VCC, AHT10/AHT21 VCC, INA219 VCC |
 | 🟪 **4** GPIO4 / A3 / D3 → BUTTON | ⬜ **4** GPIO9 / A10 / D10 / MOSI — spare |
 | 🟩 **5** GPIO5 / A4 / D4 / SDA → OLED SDA, RTC SDA, SCD41 SDA, AHT10/AHT21 SDA, INA219 SDA | ⬜ **5** GPIO8 / A9 / D9 / MISO — spare |
-| 🟨 **6** GPIO6 / A5 / D5 / SCL → OLED SCL, RTC SCL, SCD41 SCL, AHT10/AHT21 SCL, INA219 SCL | 🟫 **6** GPIO7 / A8 / D8 / SCK → SERVO signal |
+| 🟨 **6** GPIO6 / A5 / D5 / SCL → OLED SCL, RTC SCL, SCD41 SCL, AHT10/AHT21 SCL, INA219 SCL | 🟨 **6** GPIO7 / A8 / D8 / SCK → SERVO signal |
 | 🔵 **7** GPIO43 / D6 / TX → GPS RX | 🟠 **7** GPIO44 / D7 / RX ← GPS TX |
 
 > **Important:** The XIAO 5V pin is used as a regulated 5V input from the bq25185 boost board. The MG996R servo is **not** powered from the XIAO. The servo has its own 6V regulator and only shares ground and a PWM signal with the XIAO.
@@ -41,7 +41,7 @@ We highly recommend following the wire color schema below. Future AirBuddy wirin
 | 🔵 Blue | UART TX from XIAO to GPS RX |
 | 🟠 Orange | UART RX on XIAO from GPS TX |
 | 🟪 Purple | Button signal |
-| 🟫 Brown | Servo PWM signal |
+| 🟨 Yellow | Servo PWM signal |
 | ⬜ White | Spare / unused GPIO |
 
 ---
@@ -199,16 +199,11 @@ The XIAO only sends the control signal:
 | MG996R Servo Wire | Connects To |
 |---|---|
 | Red | Pololu 6V OUT |
-| Brown / Black | Shared GND |
-| Orange / Yellow | XIAO GPIO7 / D8 |
+| Brown | Shared GND |
+|  Yellow | XIAO GPIO7 / D8 |
 
 The MG996R must **not** be powered from the XIAO 5V pin, 3V3 pin, or battery pads.
 
-Recommended servo signal pin:
-
-```text
-XIAO GPIO7 / D8 → MG996R signal wire
-```
 
 ---
 
@@ -224,13 +219,6 @@ For first tests:
 - confirm the Pololu regulator output with a multimeter before connecting the servo
 - add a capacitor near the servo power input if resets or twitching occur
 
-Recommended capacitor:
-
-```text
-470µF to 1000µF electrolytic capacitor
-between servo 6V and GND
-near the servo
-```
 
 ---
 
@@ -253,7 +241,6 @@ Current AirBuddy I2C modules:
 - AHT10 or AHT21 temperature/humidity sensor
 - INA219 voltage/current monitor
 
-Important note: AHT10 and AHT21 usually use the same I2C address. Do not use both on the same I2C bus unless one module supports an address change or an I2C multiplexer is added.
 
 ---
 
@@ -273,13 +260,6 @@ In plain terms:
 - XIAO TX → GPS RX
 - GPS TX → XIAO RX
 
-For basic AirBuddy GPS use, only the GPS TX line is strictly required:
-
-```text
-GPS TX → XIAO GPIO44 / D7 / RX
-```
-
-The XIAO TX line is only needed if AirBuddy needs to send configuration commands to the GPS module, such as changing update rate, baud rate, or NMEA sentence settings.
 
 ---
 
@@ -306,32 +286,8 @@ The button uses a pull-up input in software:
 | LED signal | GPIO1 |
 | LED ground | GND |
 
-This is intended for a simple external button LED indicator.
+This is intended for a the LED indicator built into the button.
 
----
-
-## Servo Signal Pin Reminder
-
-The servo uses:
-
-```text
-GPIO7 / D8
-```
-
-Do not confuse this with:
-
-```text
-GPIO44 / D7 / RX
-```
-
-On the XIAO ESP32-S3, **D7** and **GPIO7** are not the same thing.
-
-| Function | XIAO Label | Actual GPIO |
-|---|---|---|
-| GPS RX from GPS TX | D7 | GPIO44 |
-| Servo PWM signal | D8 | GPIO7 |
-
----
 
 ## First Power-Up Checklist
 
