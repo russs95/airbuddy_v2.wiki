@@ -10,7 +10,7 @@ We highly recommend following our selection of colors for your wires. We'll be s
 
 | Left Side (Top → Bottom) | Right Side (Top → Bottom) |
 |---|---|
-| 🟨 **1** GPIO1 / A0 / D0 — spare | 🟥 **1** 5V — optional 5V input/output |
+| 🟨 **1** GPIO1 / Button LED | 🟥 **1** 5V — 5V input from bq25185 |
 | ⬜ **2** GPIO2 / A1 / D1 — spare | ⚫ **2** GND → shared ground |
 | ⬜ **3** GPIO3 / A2 / D2 — spare | 🟥 **3** 3V3 → OLED VCC, RTC VCC, SCD41 VCC, AHT10/AHT21 VCC, INA219 VCC |
 | 🟪 **4** GPIO4 / A3 / D3 → BUTTON | ⬜ **4** GPIO9 / A10 / D10 / MOSI — spare |
@@ -76,23 +76,8 @@ In plain terms:
 
 ### Button Wiring
 
-| Button Pin | XIAO ESP32-S3 Pin |
+| Action Button Pin | XIAO ESP32-S3 Pin |
 |---|---|
 | Button signal | GPIO4 / D3 |
 | Button ground | GND |
 
-Firmware should configure the button pin with an internal pull-up:
-
-```python
-Pin(4, Pin.IN, Pin.PULL_UP)
-
-
-FLASHING THE XIAO:
-
-pipx install esptool
-esptool.py version
-ERASE:
-esptool.py --chip esp32s3 --port /dev/ttyACM0 erase-flash
-
-Then flash MicroPython:
-esptool.py --chip esp32s3 --port /dev/ttyACM0 --baud 460800 write-flash -z 0x0 ~/Downloads/ESP32_GENERIC_S3-20260406-v1.28.0.bin
